@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التصوير المقطعي: تطوره ومستقبله</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .animated-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: titleAnimation 2s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes titleAnimation {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.8);
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateY(-10px) scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .author-name {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            width: 300px;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            background: white;
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #666;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .clear-btn:hover {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .primary-box {
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            color: white;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .primary-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.4);
+        }
+
+        .primary-header {
+            padding: 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .primary-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .secondary-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .secondary-container.expanded {
+            max-height: 2000px;
+        }
+
+        .secondary-box {
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            margin: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .secondary-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .secondary-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .content-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .content-container.expanded {
+            max-height: 1500px;
+        }
+
+        .content-box {
+            background: #f8fafc;
+            color: #374151;
+            margin: 10px;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .content-text {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .content-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .content-list li {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border-left: 3px solid #60a5fa;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .content-list li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .language-toggle {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .expand-toggle {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+
+        @media (max-width: 768px) {
+            .animated-title {
+                font-size: 2rem;
+            }
+            
+            .search-input {
+                width: 250px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+
+        .rtl {
+            direction: rtl;
+            text-align: right;
+        }
+
+        .ltr {
+            direction: ltr;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="animated-title" id="mainTitle">التصوير المقطعي: تطوره ومستقبله</h1>
+            <p class="author-name" id="authorName">د. هشام الخطيب: استشاري الاشعة التشخيصية</p>
+            
+            <div class="controls">
+                <button class="btn language-toggle" id="languageBtn" onclick="toggleLanguage()">English</button>
+                
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchInput" placeholder="البحث في المحتوى..." oninput="searchContent()">
+                    <button class="clear-btn" onclick="clearSearch()">×</button>
+                </div>
+                
+                <button class="btn expand-toggle" id="expandBtn" onclick="toggleAllBoxes()">توسيع الكل</button>
+            </div>
+        </div>
+
+        <div class="content" id="content">
+            <!-- Arabic Content -->
+            <div id="arabicContent" class="rtl">
+                <div class="primary-box">
+                    <div class="primary-header" onclick="togglePrimary(this)">
+                        <h2 class="primary-title">التطورات المبكرة في التصوير المقطعي المحوسب</h2>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="secondary-container">
+                        <div class="secondary-box">
+                            <div class="secondary-header" onclick="toggleSecondary(this)">
+                                <h3 class="secondary-title">الأساس النظري (الخمسينيات)</h3>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="content-container">
+                                <div class="content-box">
+                                    <p class="content-text">في الخمسينيات، أدرك الفيزيائي <strong>آلان كورماك</strong> الإمكانية الرياضية لوصف الجزء الداخلي من جسم ما بناءً على معرفة قياسات الانتقال عبر هذا الجسم.</p>
+                                    <ul class="content-list">
+                                        <li>استخدم نموذج ومصدر نظائر مشعة لأخذ القياسات</li>
+                                        <li>حسب معاملات التوهين للخشب والألومنيوم من قياسات الانتقال</li>
+                                        <li>أثبت مفهوم التصوير المقطعي المحوسب</li>
+                                        <li>استحق مشاركة جائزة نوبل مع هاونسفيلد عام 1979</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="secondary-box">
+                            <div class="secondary-header" onclick="toggleSecondary(this)">
+                                <h3 class="secondary-title">اختراع جودفري هاونسفيلد (الستينيات وأوائل السبعينيات)</h3>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="content-container">
+                                <div class="content-box">
+                                    <p class="content-text">دون علمه بعمل كورماك، درس <strong>جودفري هاونسفيلد</strong>، وهو مهندس في شركة Electric and Musical Industries (EMI)، نفس المسألة.</p>
+                                    <ul class="content-list">
+                                        <li>بدأ بالحسابات اليدوية لشبكة مكونة من ثلاثة أعمدة وثلاثة صفوف</li>
+                                        <li>تأكد من قدرة الكمبيوتر على توسيع هذه القدرة</li>
+                                        <li>قدم اقتراحاً رسمياً لجهة عمله ووزارة الصحة في المملكة المتحدة</li>
+                                        <li>بنى نظاماً مكتبياً لمسح النماذج والعينات الجثثية</li>
+                                        <li>بدأ في عام 1970 بتطوير نموذج بالحجم الكامل لمسح رأس الإنسان</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="secondary-box">
+                            <div class="secondary-header" onclick="toggleSecondary(this)">
+                                <h3 class="secondary-title">أول فحص لمريض (أكتوبر 1971)</h3>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="content-container">
+                                <div class="content-box">
+                                    <p class="content-text">أجرى هاونسفيلد بالتعاون مع أخصائي الأشعة <strong>جيمس أمبروز</strong> من مستشفى أتكينسون مورلي في المملكة المتحدة <strong>أول فحص بالأشعة المقطعية لمريض في 1 أكتوبر 1971</strong>.</p>
+                                    <ul class="content-list">
+                                        <li>تطلب يومين للدكتور أمبروز لرؤية الصور الرائدة</li>
+                                        <li>كان لا بد من إعادة بنائها على جهاز كمبيوتر مركزي في EMI</li>
+                                        <li>قُدمت النتائج في مؤتمر المعهد البريطاني للأشعة في أبريل 1972</li>
+                                        <li>ألقى هاونسفيلد محاضرة في دورة للأشعة العصبية في مايو</li>
+                                        <li>تم بث أخبار إنجازه على جميع الشبكات التلفزيونية الثلاث</li>
+                                        <li>المريض الأول كان يعاني من ورم مشتبه به في الفص الجبهي</li>
+                                        <li>ظهر الورم بوضوح في الصورة ذات الدقة 80 × 80 بكسل وتم تأكيده بالجراحة</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="primary-box">
+                    <div class="primary-header" onclick="togglePrimary(this)">
+                        <h2 class="primary-title">التصوير المقطعي المحوسب: التطور والمستقبل</h2>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="secondary-container">
+                        <div class="secondary-box">
+                            <div class="secondary-header" onclick="toggleSecondary(this)">
+                                <h3 class="secondary-title">السرعة والقدرة على المسح</h3>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="content-container">
+                                <div class="content-box">
+                                    <p class="content-text">من الفحص الأولي الذي استغرق 5 دقائق لدوران 180 درجة، إلى الفحص الحالي الذي يستغرق 0.24 ثانية لدوران 360 درجة.</p>
+                                    <ul class="content-list">
+                                        <li>تقنيات الحلقة الانزلاقية (slip ring) أدت لظهور التصوير الحلزوني عام 1989</li>
+                                        <li>خفض أوقات دوران الأنبوب إلى ثانية واحدة</li>
+                                        <li>الحصول على حجم من البيانات في نفس واحد</li>
+                                        <li>أزمنة دوران حالية تصل إلى 0.25 ثانية</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="secondary-box">
+                            <div class="secondary-header" onclick="toggleSecondary(this)">
+                                <h3 class="secondary-title">تقليل جرعة الإشعاع</h3>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="content-container">
+                                <div class="content-box">
+                                    <p class="content-text">منذ حوالي عام 2001، أصبح هناك تركيز كبير على تقليل الجرعات المرتبطة بالتصوير المقطعي.</p>
+                                    <ul class="content-list">
+                                        <li>أنظمة التحكم التلقائي بالتعرض تكيف الجرعة مع حجم المريض</li>
+                                        <li>تعديل تيار الأنبوب يؤدي لتخفيضات 20-40% في الجرعة</li>
+                                        <li>تحسين جهد الأنبوب يمكن أن يقلل الجرعة 40-50%</li>
+                                        <li>الجرعات الفعالة في تصوير الشرايين التاجية أصبحت أقل من 1 مللي سيفرت</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="secondary-box">
+                            <div class="secondary-header" onclick="toggleSecondary(this)">
+                                <h3 class="secondary-title">التقنيات المستقبلية</h3>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="content-container">
+                                <div class="content-box">
+                                    <p class="content-text">يستعد التصوير المقطعي المحوسب للاستمرار في التطور من خلال الابتكارات الحديثة.</p>
+                                    <ul class="content-list">
+                                        <li>التصوير المقطعي القائم على عد الفوتونات (PCCT)</li>
+                                        <li>دقة مكانية فائقة وقدرات تصوير متعددة الطاقة</li>
+                                        <li>الذكاء الاصطناعي في تعزيز إنشاء ومعالجة الصور</li>
+                                        <li>أتمتة المهام لزيادة الدقة والتكاثر في التطبيقات الكمية</li>
+                                        <li>تقنيات الواقع الممتد في التخطيط للجراحات</li>
+                                        <li>الطباعة ثلاثية الأبعاد لإنشاء نماذج خاصة بالمريض</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- English Content -->
+            <div id="englishContent" class="ltr hidden">
+                <div class="primary-box">
+                    <div class="primary-header" onclick="togglePrimary(this)">
+                        <h2 class="primary-title">Early Developments in Computed Tomography</h2>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="secondary-container">
+                        <div class="secondary-box">
+                            <div class="secondary-header" onclick="toggleSecondary(this)">
+                                <h3 class="secondary-title">Theoretical Foundation (1950s)</h3>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="content-container">
+                                <div class="content-box">
+                                    <p class="content-text">In the 1950s, physicist <strong>Allan Cormack</strong> realized the mathematical possibility of describing the interior of an object based on knowledge of transmission measurements through that object.</p>
+                                    <ul class="content-list">
+                                        <li>Used a model and radioactive isotope source for measurements</li>
+                                        <li>Calculated attenuation coefficients for wood and aluminum from transmission measurements</li>
+                                        <li>Proved the concept of computed tomography</li>
+                                        <li>Earned a shared Nobel Prize with Hounsfield in 1979</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="secondary-box">
+                            <div class="secondary-header" onclick="toggleSecondary(this)">
+                                <h3 class="secondary-title">Godfrey Hounsfield's Invention (1960s-Early 1970s)</h3>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="content-container">
+                                <div class="content-box">
+                                    <p class="content-text">Unaware of Cormack's work, <strong>Godfrey Hounsfield</strong>, an engineer at Electric and Musical Industries (EMI), studied the same problem.</p>
+                                    <ul class="content-list">
+                                        <li>Started with manual calculations for a 3x3 grid from four projections</li>
+                                        <li>Confirmed that computers could extend this capability</li>
+                                        <li>Submitted formal proposal to his employer and UK Department of Health</li>
+                                        <li>Built a desktop system for scanning models and cadaveric specimens</li>
+                                        <li>In 1970, began developing a full-size model capable of scanning human heads</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="secondary-box">
+                            <div class="secondary-header" onclick="toggleSecondary(this)">
+                                <h3 class="secondary-title">First Patient Scan (October 1971)</h3>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="content-container">
+                                <div class="content-box">
+                                    <p class="content-text">Hounsfield, in collaboration with radiologist <strong>James Ambrose</strong> from Atkinson Morley Hospital in the UK, performed the <strong>first CT scan on a patient on October 1, 1971</strong>.</p>
+                                    <ul class="content-list">
+                                        <li>It took two days for Dr. Ambrose to see these pioneering images</li>
+                                        <li>Images had to be reconstructed on a mainframe computer at EMI</li>
+                                        <li>Results presented at British Institute of Radiology conference in April 1972</li>
+                                        <li>Hounsfield gave a lecture at a neuroradiology course in May</li>
+                                        <li>News of his achievement was broadcast on all three television networks</li>
+                                        <li>First patient had a suspected frontal lobe tumor</li>
+                                        <li>Tumor clearly visible in 80×80 pixel image and confirmed by surgery</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="primary-box">
+                    <div class="primary-header" onclick="togglePrimary(this)">
+                        <h2 class="primary-title">Computed Tomography: Evolution and Future</h2>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="secondary-container">
+                        <div class="secondary-box">
+                            <div class="secondary-header" onclick="toggleSecondary(this)">
+                                <h3 class="secondary-title">Speed and Scanning Capability</h3>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="content-container">
+                                <div class="content-box">
+                                    <p class="content-text">From initial scans taking 5 minutes for 180-degree rotation to current scans taking 0.24 seconds for 360-degree rotation.</p>
+                                    <ul class="content-list">
+                                        <li>Slip ring technology led to helical CT in 1989</li>
+                                        <li>Reduced tube rotation times to one second</li>
+                                        <li>Acquisition of volume data in a single breath</li>
+                                        <li>Current rotation times reach 0.25 seconds</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="secondary-box">
+                            <div class="secondary-header" onclick="toggleSecondary(this)">
+                                <h3 class="secondary-title">Radiation Dose Reduction</h3>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="content-container">
+                                <div class="content-box">
+                                    <p class="content-text">Since around 2001, there has been significant focus on reducing radiation doses associated with CT imaging.</p>
+                                    <ul class="content-list">
+                                        <li>Automatic Exposure Control systems adapt dose to patient size</li>
+                                        <li>Tube current modulation leads to 20-40% dose reductions</li>
+                                        <li>Tube potential optimization can reduce dose by 40-50%</li>
+                                        <li>Effective doses in coronary CT angiography now less than 1 mSv</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="secondary-box">
+                            <div class="secondary-header" onclick="toggleSecondary(this)">
+                                <h3 class="secondary-title">Future Technologies</h3>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="content-container">
+                                <div class="content-box">
+                                    <p class="content-text">CT imaging is poised to continue evolving through modern innovations.</p>
+                                    <ul class="content-list">
+                                        <li>Photon-counting CT (PCCT) technology</li>
+                                        <li>Superior spatial resolution and multi-energy imaging capabilities</li>
+                                        <li>Artificial Intelligence in image generation and processing enhancement</li>
+                                        <li>Task automation for increased accuracy and reproducibility</li>
+                                        <li>Extended Reality technologies in surgical planning</li>
+                                        <li>3D printing for patient-specific model creation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isArabic = true;
+        let allExpanded = false;
+
+        function toggleLanguage() {
+            const arabicContent = document.getElementById('arabicContent');
+            const englishContent = document.getElementById('englishContent');
+            const mainTitle = document.getElementById('mainTitle');
+            const authorName = document.getElementById('authorName');
+            const languageBtn = document.getElementById('languageBtn');
+            const searchInput = document.getElementById('searchInput');
+            const expandBtn = document.getElementById('expandBtn');
+            const body = document.body;
+
+            if (isArabic) {
+                // Switch to English
+                arabicContent.classList.add('hidden');
+                englishContent.classList.remove('hidden');
+                mainTitle.textContent = 'CT Imaging: Development and Future';
+                authorName.textContent = 'Dr Hisham AlKhatib, M.D., consultant radiologist';
+                languageBtn.textContent = 'العربية';
+                searchInput.placeholder = 'Search content...';
+                expandBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+                body.style.direction = 'ltr';
+                body.style.textAlign = 'left';
+                isArabic = false;
+            } else {
+                // Switch to Arabic
+                englishContent.classList.add('hidden');
+                arabicContent.classList.remove('hidden');
+                mainTitle.textContent = 'التصوير المقطعي: تطوره ومستقبله';
+                authorName.textContent = 'د. هشام الخطيب: استشاري الاشعة التشخيصية';
+                languageBtn.textContent = 'English';
+                searchInput.placeholder = 'البحث في المحتوى...';
+                expandBtn.textContent = allExpanded ? 'طي الكل' : 'توسيع الكل';
+                body.style.direction = 'rtl';
+                body.style.textAlign = 'right';
+                isArabic = true;
+            }
+            
+            // Clear search when switching languages
+            clearSearch();
+        }
+
+        function togglePrimary(element) {
+            const container = element.nextElementSibling;
+            const icon = element.querySelector('.toggle-icon');
+            
+            if (container.classList.contains('expanded')) {
+                container.classList.remove('expanded');
+                icon.classList.remove('expanded');
+            } else {
+                container.classList.add('expanded');
+                icon.classList.add('expanded');
+            }
+        }
+
+        function toggleSecondary(element) {
+            const container = element.nextElementSibling;
+            const icon = element.querySelector('.toggle-icon');
+            
+            if (container.classList.contains('expanded')) {
+                container.classList.remove('expanded');
+                icon.classList.remove('expanded');
+            } else {
+                container.classList.add('expanded');
+                icon.classList.add('expanded');
+            }
+        }
+
+        function toggleAllBoxes() {
+            const currentContent = isArabic ? document.getElementById('arabicContent') : document.getElementById('englishContent');
+            const primaryContainers = currentContent.querySelectorAll('.secondary-container');
+            const secondaryContainers = currentContent.querySelectorAll('.content-container');
+            const allIcons = currentContent.querySelectorAll('.toggle-icon');
+            const expandBtn = document.getElementById('expandBtn');
+
+            if (allExpanded) {
+                // Collapse all
+                primaryContainers.forEach(container => container.classList.remove('expanded'));
+                secondaryContainers.forEach(container => container.classList.remove('expanded'));
+                allIcons.forEach(icon => icon.classList.remove('expanded'));
+                expandBtn.textContent = isArabic ? 'توسيع الكل' : 'Expand All';
+                allExpanded = false;
+            } else {
+                // Expand all
+                primaryContainers.forEach(container => container.classList.add('expanded'));
+                secondaryContainers.forEach(container => container.classList.add('expanded'));
+                allIcons.forEach(icon => icon.classList.add('expanded'));
+                expandBtn.textContent = isArabic ? 'طي الكل' : 'Collapse All';
+                allExpanded = true;
+            }
+        }
+
+        function searchContent() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const currentContent = isArabic ? document.getElementById('arabicContent') : document.getElementById('englishContent');
+            
+            // Remove previous highlights
+            removeHighlights(currentContent);
+            
+            if (searchTerm.length < 2) {
+                return;
+            }
+
+            // Find and highlight matching text
+            const walker = document.createTreeWalker(
+                currentContent,
+                NodeFilter.SHOW_TEXT,
+                null,
+                false
+            );
+
+            const textNodes = [];
+            let node;
+            while (node = walker.nextNode()) {
+                if (node.nodeValue.toLowerCase().includes(searchTerm)) {
+                    textNodes.push(node);
+                }
+            }
+
+            textNodes.forEach(textNode => {
+                const parent = textNode.parentNode;
+                if (parent.tagName !== 'SPAN' || !parent.classList.contains('highlight')) {
+                    const text = textNode.nodeValue;
+                    const regex = new RegExp(`(${searchTerm})`, 'gi');
+                    const highlightedText = text.replace(regex, '<span class="highlight">$1</span>');
+                    
+                    const wrapper = document.createElement('div');
+                    wrapper.innerHTML = highlightedText;
+                    
+                    while (wrapper.firstChild) {
+                        parent.insertBefore(wrapper.firstChild, textNode);
+                    }
+                    parent.removeChild(textNode);
+                }
+            });
+
+            // Auto-expand boxes containing search results
+            if (textNodes.length > 0) {
+                const highlightedElements = currentContent.querySelectorAll('.highlight');
+                highlightedElements.forEach(element => {
+                    let current = element;
+                    while (current && current !== currentContent) {
+                        if (current.classList.contains('secondary-container') || current.classList.contains('content-container')) {
+                            current.classList.add('expanded');
+                            // Also expand the corresponding icon
+                            const header = current.previousElementSibling;
+                            if (header) {
+                                const icon = header.querySelector('.toggle-icon');
+                                if (icon) {
+                                    icon.classList.add('expanded');
+                                }
+                            }
+                        }
+                        current = current.parentElement;
+                    }
+                });
+            }
+        }
+
+        function removeHighlights(container) {
+            const highlights = container.querySelectorAll('.highlight');
+            highlights.forEach(highlight => {
+                const parent = highlight.parentNode;
+                parent.replaceChild(document.createTextNode(highlight.textContent), highlight);
+                parent.normalize();
+            });
+        }
+
+        function clearSearch() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.value = '';
+            const currentContent = isArabic ? document.getElementById('arabicContent') : document.getElementById('englishContent');
+            removeHighlights(currentContent);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add some initial animation delays
+            const primaryBoxes = document.querySelectorAll('.primary-box');
+            primaryBoxes.forEach((box, index) => {
+                box.style.animationDelay = `${index * 0.2}s`;
+                box.style.opacity = '0';
+                box.style.animation = 'fadeInUp 0.6s ease-out forwards';
+            });
+        });
+
+        // Add CSS animation for initial load
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                0% {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
+
